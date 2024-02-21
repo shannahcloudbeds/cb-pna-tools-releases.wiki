@@ -1,0 +1,98 @@
+= Getting started:
+
+== Prerequisites
+
+IMPORTANT: This tool must be run as administrator.  To launch it, you must right-click the icon, and select "Run as administrator"
+
+Also, remember to stop the CloudBeds Integrator daemon before running this program so that there is no conflict in reading/writing to the database.
+
+== Finding the Database Path
+
+Some installations seem to place the database in unexpected locations.  In such cases you may need to locate the database and enter its path into the _Database Path_ text field.
+
+image:https://github.com/shannahcloudbeds/cb-pna-tools-releases/assets/107859565/2374b79c-f131-42e6-ad7f-969ed0d5da3c[]
+
+The database name is "private-network-appliance.db" and its usual location is:
+
+[source]
+----
+C:\Windows\System32\config\systemprofile\cloudbeds\private-network-appliance\db\private-network-appliance.db
+----
+
+If the database is in the usual location, then you don't need to do anything to find the database.  It will just automatically use this database. To "test" and see if it has found the database, you can press the "Show Access Tokens" button, which should open a window with a list of current tokens for the integrator.  If the output window displays an error message like "Cannot find file ....", then it means that the database is not where it is expected to be and you have to do some hunting.
+
+TIP: The database file may also be called `private-network-appliance.db.mv.db`
+
+=== Finding the Database using Task Manager
+
+
+. Open the CloudBeds Integrator app, and ensure that the daemon is running.  I.e. the "Running" toggle should be in the "On" position.
++
+image:https://github.com/shannahcloudbeds/cb-pna-tools-releases/assets/107859565/db64da7a-98a5-41cc-a233-270a4d706c51
+. Open the Windows Task Manager by pressing Ctrl-Alt-Delete, and then selecting "Task Manager"
+. Click on the "Performance tab"
+. Press the "..." menu in the upper right and select "Resource Monitor"
++
+image:https://github.com/shannahcloudbeds/cb-pna-tools-releases/assets/107859565/2f04ba0c-8b5e-4bec-bc98-d399bcc1af5a[]
+. Click on the "CPU" tab.
+. Check the box beside the left most heading column, titled "Image" so that it selects all of the rows.
++
+image:https://github.com/shannahcloudbeds/cb-pna-tools-releases/assets/107859565/e5606e52-ec77-489a-9fc8-dbd51838ac69[]
+. In the "Associated Handles" section below, enter "private-network-appliance" in the search field:
++
+image:https://github.com/shannahcloudbeds/cb-pna-tools-releases/assets/107859565/7268cb40-577e-4d91-a221-379224192455[]
++
+This should produce a list of files, and one of them should be `private-network-appliance.db.mv.db`.
+. Unfortunately, Windows doesn't make it easy to copy and paste this path, but you can copy it.  Select the row and press `Ctr-C` to copy the row to your clipboard.  Then open up a text program like NotePad, and paste it in.
+. Now stop the Cloudbeds Integrator daemon.
+. Open The CB PNA Tools App as administrator
+. Paste the database path (the full path including `C:\Windows\...`) into the "Database Path" field.
++
+image:https://github.com/shannahcloudbeds/cb-pna-tools-releases/assets/107859565/efc6ce7a-c5d1-448c-be40-6b5d051b193c[]
+
+== Access Tokens
+
+The Access tokens dialog allows to:
+
+1. Print details about access tokens currently stored in the CloudBeds Integrator database.
+2. Test the connection to CloudBeds using a given access token.
+3. Refresh a given access token, to verify that the refresh token functionality still works.
+
+=== Testing Access Tokens
+From the main application window:
+
+1. Press the "Show Access Tokens" button.
++
+image:https://github.com/shannahcloudbeds/cb-pna-tools-releases/assets/107859565/e3a91410-5142-425b-ba91-c23fc6ef0daa[]
+2. You should see a list of one or more tokens listed.  Select the first token, and press "Test Connection". If all goes well, it should say "Connection successful" in the output window: 
++
+image:https://github.com/shannahcloudbeds/cb-pna-tools-releases/assets/107859565/7ed461b3-3723-40e1-8db7-b6d61fdbdf13[]
+
+=== Refreshing Access Tokens
+
+From the main application window.
+
+1. Press the "Show Access Tokens" button.
++
+image:https://github.com/shannahcloudbeds/cb-pna-tools-releases/assets/107859565/e3a91410-5142-425b-ba91-c23fc6ef0daa[]
+2. You should see a list of one or more tokens listed.  Select the first token, and press "Refresh Token". If all goes well, it should show you details about the refreshed token in the output window.
+
+=== Printing Access Token Details
+
+From the main application window.
+
+1. Press the "Show Access Tokens" button.
++
+image:https://github.com/shannahcloudbeds/cb-pna-tools-releases/assets/107859565/e3a91410-5142-425b-ba91-c23fc6ef0daa[]
+2. You should see a list of one or more tokens listed.  Select the first token, and press "Refresh Token". If all goes well, it should show you details about the refreshed token in the output window like:
++
+[source]
+----
+Access Token: AccessToken{
+accessToken='eyJraWQiO*********lpf-COMA'
+, refreshToken='AEQAqccl*********BQJ1jc'
+, expiryDate=2024-02-21
+, invalidated=false
+}
+----
+
